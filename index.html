@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SMartPrep — Meal Helper for Amie Jones</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+<div>
+<h1>🥗 SMartPrep</h1>
+<p class="subtitle">Next-day meal planner for work — prepared for Amie Jones</p>
+</div>
+<div id="sessionControls" class="hidden">
+<span id="welcomeLabel"></span>
+<button id="logoutBtn" type="button">Log Out</button>
+</div>
+</header>
+
+<main id="appContainer">
+<!-- Login View (Quarter 1) -->
+<section id="loginSection" class="card narrow">
+<h2>Client Profile Login</h2>
+<p class="hint">Demo credentials: username <code>amie</code>, password <code>prep2026</code></p>
+<form id="loginForm">
+<label for="usernameInput">Username</label>
+<input id="usernameInput" type="text" value="amie" required />
+
+<label for="passwordInput">Password</label>
+<input id="passwordInput" type="password" placeholder="Enter password" required />
+
+<button type="submit">Log In</button>
+</form>
+<p id="loginError" class="msg error hidden"></p>
+</section>
+
+<!-- Main App View -->
+<section id="mainSection" class="hidden">
+<div class="tabs">
+<button id="tabFindBtn" class="tab active" type="button">Find Tomorrow's Meal</button>
+<button id="tabAddBtn" class="tab" type="button">Add New Recipe</button>
+</div>
+
+<!-- Find Meal Panel -->
+<div id="findPanel" class="grid">
+<aside class="card filters">
+<h2>Filters &amp; Kitchen View</h2>
+
+<label for="mealTypeFilter">Meal Type</label>
+<select id="mealTypeFilter">
+<option value="All">All Meals</option>
+<option value="Breakfast">Breakfast</option>
+<option value="Lunch">Lunch</option>
+<option value="Dinner">Dinner</option>
+</select>
+
+<label for="maxPrepInput">Max Prep Time (minutes)</label>
+<input id="maxPrepInput" type="number" min="1" max="240" value="30" />
+
+<label for="fontSizeSelect">Kitchen Instruction Font Size</label>
+<select id="fontSizeSelect">
+<option value="18px">Standard (18px)</option>
+<option value="24px" selected>Large Kitchen (24px)</option>
+<option value="30px">Extra Large — Counter Distance (30px)</option>
+</select>
+
+<fieldset>
+<legend>Ingredients You Have</legend>
+<div id="ingredientCheckboxes" class="checkbox-list"></div>
+</fieldset>
+
+<div class="btn-row">
+<button id="matchBtn" type="button">Find Recipes</button>
+<button id="savePantryBtn" type="button" class="secondary">Save Pantry</button>
+</div>
+<p id="pantryStatus" class="msg ok hidden"></p>
+</aside>
+
+<div class="card results">
+<div class="results-header">
+<h2>Matching Recipes</h2>
+<span id="matchMeta" class="meta"></span>
+</div>
+<p id="queryError" class="msg error hidden"></p>
+
+<label for="recipeSelect">Select a Recipe</label>
+<select id="recipeSelect"></select>
+
+<div id="recipeDetail" class="recipe-detail"></div>
+</div>
+</div>
+
+<!-- Add Recipe Panel (Quarter 3 Duplicate Check) -->
+<div id="addPanel" class="card narrow hidden">
+<h2>Add a New Recipe</h2>
+<form id="addRecipeForm">
+<label for="newName">Recipe Name</label>
+<input id="newName" type="text" placeholder="e.g., Garlic Herb Chicken" required />
+
+<label for="newMealType">Meal Type</label>
+<select id="newMealType">
+<option value="Breakfast">Breakfast</option>
+<option value="Lunch">Lunch</option>
+<option value="Dinner">Dinner</option>
+</select>
+
+<label for="newPrepTime">Total Prep Time (minutes)</label>
+<input id="newPrepTime" type="number" min="1" max="240" value="20" required />
+
+<label for="newIngredients">Ingredients (comma-separated)</label>
+<input id="newIngredients" type="text" placeholder="chicken breast, garlic, olive oil" required />
+
+<label for="newSteps">Step-by-Step Instructions (one step per line)</label>
+<textarea id="newSteps" rows="5" placeholder="Prep ingredients&#10;Cook until done&#10;Pack for work" required></textarea>
+
+<button type="submit">Save Recipe</button>
+</form>
+<p id="addFeedback" class="msg hidden"></p>
+</div>
+</section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
